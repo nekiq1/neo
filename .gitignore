@@ -36,3 +36,7 @@ pocketbase.exe
 .cache/
 coverage/
 *.tsbuildinfo
+
+# данные локального сервера (заявки и фото)
+data/
+.vercel/

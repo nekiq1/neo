@@ -1,4 +1,5 @@
 {"name":"neo-studio","private":true,"version":"1.0.0","type":"module",
-"scripts":{"dev":"vite","build":"tsc --noEmit && vite build","preview":"vite preview"},
+"engines":{"node":">=20"},
+"scripts":{"dev":"node scripts/dev.mjs","web":"vite","api":"node server/index.js","build":"vite build","typecheck":"tsc --noEmit","start":"node server/index.js","preview":"vite preview","test":"node --test server/api.test.js"},
 "dependencies":{"react":"^18.3.1","react-dom":"^18.3.1"},
 "devDependencies":{"@types/react":"^18.3.12","@types/react-dom":"^18.3.1","@vitejs/plugin-react":"^4.3.4","typescript":"^5.6.3","vite":"^5.4.11"}}
