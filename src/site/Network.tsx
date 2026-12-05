@@ -15,6 +15,8 @@ export default function Network() {
     const mouse = { x: -999, y: -999 };
     let frame = 0;
     let visible = true;
+    let last = 0;
+    const step = window.matchMedia("(hover: none)").matches ? 48 : 32; // реже на телефоне
     const draw = (ms: number) => {
       const w = canvas.clientWidth;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -56,7 +58,7 @@ export default function Network() {
         g.beginPath(); g.arc(p.x, p.y, p.r + p.near, 0, 7); g.fill();
       });
     };
-    const loop = (ms: number) => { draw(ms); if (visible) frame = requestAnimationFrame(loop); };
+    const loop = (ms: number) => { if (ms - last >= step) { last = ms; draw(ms); } if (visible) frame = requestAnimationFrame(loop); };
     const move = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect();
       mouse.x = ((e.clientX - r.left) / r.width) * 345; mouse.y = ((e.clientY - r.top) / r.height) * 230;

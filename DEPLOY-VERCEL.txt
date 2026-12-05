@@ -1,0 +1,17 @@
+NEO — инструкция для исправленного деплоя Vercel
+
+1. Распакуйте архив и откройте папку neo-portfolio. Скопируйте ЕЁ СОДЕРЖИМОЕ в корень GitHub-репозитория nekiq1/neo (рядом должны лежать package.json, index.html, vercel.json и папка public).
+2. Отправьте изменения в ветку portfolio-update.
+3. В Vercel → Project → Settings → Build and Development Settings:
+   - Framework Preset: Vite
+   - Root Directory: ./ (папка, в которой лежит package.json)
+   - Build Command: npm run build
+   - Output Directory: dist
+4. Запустите Redeploy. Для первого исправленного деплоя выберите Redeploy without Build Cache.
+5. Если site.webmanifest продолжает возвращать 403, откройте Vercel → Project → Settings → Deployment Protection. Для публичного сайта отключите Vercel Authentication для Production Deployment либо откройте публичный Production Domain. 403 на статическом файле — это ограничение доступа на стороне Vercel, его нельзя отменить настройкой React.
+
+После успешного деплоя проверьте в браузере:
+- https://ВАШ-ДОМЕН/work/graffar.webp — должна открыться картинка;
+- https://ВАШ-ДОМЕН/site.webmanifest — должен открыться JSON-манифест.
+
+Важно: при версии контента 3 старые сохранённые в Upstash данные от прежней версии игнорируются, чтобы они не ссылались на отсутствующие картинки. Дальше изменения, сохранённые через админ-панель, продолжат работать.

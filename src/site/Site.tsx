@@ -16,19 +16,6 @@ import Contact, { type Prefill } from "./Contact";
 const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 const SERVICE_ICONS = ["globe", "app", "calendar", "bot", "sparkles", "wrench"];
 
-function Intro() {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const [ph, setPh] = useState(reduce ? 2 : 0);
-  useEffect(() => {
-    if (ph >= 2) return;
-    document.body.style.overflow = "hidden";
-    const t = setTimeout(() => setPh(ph + 1), ph === 0 ? 1600 : 900);
-    return () => { clearTimeout(t); document.body.style.overflow = ""; };
-  }, [ph]);
-  if (ph >= 2) return null;
-  return (<div className={"intro" + (ph === 1 ? " out" : "")} aria-hidden="true"><div className="iw"><Mark size={84} /><b>NEO</b><small>Digital Studio</small></div></div>);
-}
-
 function Header({ telegram }: { telegram: string }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
@@ -82,11 +69,6 @@ function Steps() {
   );
 }
 
-function CodeWin() {
-  return (<div className="code" aria-hidden="true"><div className="dots"><i /><i /><i /></div><pre><code>
-<span className="c">// neo.config.ts</span>{"\n"}<span className="k">export const</span> studio = {"{"}{"\n"}  name: <span className="s">"NEO"</span>,{"\n"}  ceo: <span className="s">"Neki"</span>,{"\n"}  builds: [<span className="s">"sites"</span>, <span className="s">"apps"</span>,{"\n"}    <span className="s">"bots"</span>, <span className="s">"ai"</span>],{"\n"}  status: <span className="s">"ready"</span>{"\n"}{"}"};</code></pre></div>);
-}
-
 function Privacy({ data }: { data: SiteData }) {
   const l = data.legal;
   const close = () => { history.replaceState(null, "", location.pathname + location.search); window.dispatchEvent(new HashChangeEvent("hashchange")); };
@@ -134,22 +116,16 @@ export default function Site({ data, privacy }: { data: SiteData; privacy: boole
   }, []);
 
   return (<>
-    <Intro /><a className="skip" href="#main">К содержимому</a><Header telegram={telegram} />
+    <i className="bar" aria-hidden="true" /><a className="skip" href="#main">К содержимому</a><Header telegram={telegram} />
     <main id="main">
       <section id="top" className="hero wrap">
-        <div className="mesh" aria-hidden="true" />
-        <div className="glow" aria-hidden="true" />
-        <div className="orb" aria-hidden="true" />
         {promo && <a className="promo glass" href="#contact"><Icon n="percent" size={18} /><span>{data.promo.text}{data.promo.until && ` До ${data.promo.until.split("-").reverse().join(".")}.`}</span></a>}
         <Network />
-        <p className="idx">NEO DIGITAL STUDIO · Founded by {s.founder}</p>
         <h1>{accented(data.hero.title)}</h1>
         <p className="lead">{data.hero.lead}</p>
         <ul className="badges">{data.hero.badges.map((b) => <li key={b}>{b}</li>)}</ul>
         <div className="cta"><a className="btn" href="#contact">Обсудить проект</a><a className="btn ghost" href="#projects">Смотреть проекты</a></div>
         <p className="sig"><b>CEO {s.founder}</b> — основатель и разработчик</p>
-        <CodeWin />
-        <span className="scroll" aria-hidden="true">scroll ↓</span>
       </section>
 
       <section id="problem" className="wrap sec problem-sec">
@@ -170,7 +146,7 @@ export default function Site({ data, privacy }: { data: SiteData; privacy: boole
 
       <section id="projects" className="wrap sec">
         <h2>Работы</h2>
-        <p className="lead">Откройте карточку и посмотрите экраны. Если формат близок вашему бизнесу — напишите, сделаем похожее.</p>
+        <p className="lead">Переключайте экраны кнопками: компьютер, телефон и админка. Если формат близок вашему бизнесу — напишите.</p>
         <Work projects={data.projects} ask={(p) => ask({ task: `Хочу сайт в духе проекта «${p.title}». Мой бизнес: ` })} />
       </section>
 
@@ -230,38 +206,6 @@ export default function Site({ data, privacy }: { data: SiteData; privacy: boole
         <h2>Посчитайте свой проект за минуту</h2>
         <p className="lead">Выберите, что нужно. Цена и срок меняются сразу, без регистрации.</p>
         <Calculator calc={data.calculator} send={(type, estimate) => ask({ type, estimate, task: "Хочу обсудить проект по расчёту. Мой бизнес: " })} />
-      </section>
-
-      <section id="turnkey" className="wrap sec turnkey-section">
-        <div className="turnkey-head">
-          <div><p className="eyebrow">ОДНА ТОЧКА КОНТАКТА</p><h2>Под ключ — от идеи <em>до первых обращений</em></h2></div>
-          <p className="lead">Не нужно собирать отдельно аналитика, дизайнера и разработчика. Я веду проект целиком: обсуждаем задачу в мессенджере или по видеосвязи, согласуем этапы и доводим до запуска.</p>
-        </div>
-        <div className="turnkey-board">
-          <div className="turnkey-flow">
-            {[
-              ["01", "Погружаюсь в задачу", "Разбираю нишу, аудиторию и то, какое действие должен совершить посетитель.", "search", "На выходе — ясная структура"],
-              ["02", "Создаю визуальную систему", "Подбираю направление, сетку, типографику и показываю ключевые экраны до разработки.", "layout", "На выходе — согласованный дизайн"],
-              ["03", "Собираю и подключаю", "Разрабатываю сайт, адаптирую интерфейс и подключаю формы, запись или уведомления.", "app", "На выходе — рабочая версия"],
-              ["04", "Проверяю и запускаю", "Проверяю телефон и компьютер, исправляю найденное и помогаю опубликовать проект.", "send", "На выходе — сайт готов к обращениям"],
-            ].map(([n, title, desc, icon, result]) => (
-              <article className="turnkey-step" key={n}>
-                <div className="turnkey-step-top"><span>{n}</span><i><Icon n={icon} size={20} /></i></div>
-                <h3>{title}</h3><p>{desc}</p>
-                <div className="turnkey-result"><Icon n="check" size={15} />{result}</div>
-              </article>
-            ))}
-          </div>
-          <aside className="turnkey-aside">
-            <span className="turnkey-orbit"><Mark size={34} /></span>
-            <p className="eyebrow">БЕЗ ЛИШНИХ ПОСРЕДНИКОВ</p>
-            <h3>Один разработчик. Весь процесс под контролем.</h3>
-            <p>Вы общаетесь напрямую с человеком, который проектирует, разрабатывает и запускает ваш сайт.</p>
-            <ul><li><Icon n="check" size={16} />Один чат и понятные договорённости</li><li><Icon n="check" size={16} />Согласование до начала каждого этапа</li><li><Icon n="check" size={16} />Проверка на реальных размерах экранов</li></ul>
-            <a className="btn" href="#contact">Обсудить свой проект <Icon n="arrowUpRight" size={17} /></a>
-          </aside>
-        </div>
-        <div className="turnkey-footer"><span>АНАЛИТИКА</span><i /><span>ДИЗАЙН</span><i /><span>РАЗРАБОТКА</span><i /><span>ЗАПУСК</span><b>От первого сообщения до публикации</b></div>
       </section>
 
       {!!data.reviews.length && (

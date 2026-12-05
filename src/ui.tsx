@@ -66,12 +66,18 @@ export function useGlassLight() {
   }, []);
 }
 
-/** Плавное появление разделов при прокрутке (как в первой версии сайта). */
+/** Появление блоков при прокрутке; анимации внутри разделов, ушедших с экрана, ставятся на паузу. */
 export function useReveal() {
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-    document.querySelectorAll("main > .sec").forEach((el) => { el.classList.add("reveal"); io.observe(el); });
-    return () => io.disconnect();
+    const show = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("on"); show.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    const idle = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("off", !e.isIntersecting)));
+    document.querySelectorAll("main > .sec").forEach((el) => { el.classList.add("reveal"); show.observe(el); idle.observe(el); });
+    document.querySelectorAll(".svc,.plan,.stats>div,.faq details,.princ>div,.steps li,.problem-grid>*,.own figure").forEach((el) => {
+      el.classList.add("rv");
+      (el as HTMLElement).style.setProperty("--d", `${(Array.prototype.indexOf.call(el.parentElement!.children, el) % 4) * 80}ms`);
+      show.observe(el);
+    });
+    return () => { show.disconnect(); idle.disconnect(); };
   }, []);
 }
