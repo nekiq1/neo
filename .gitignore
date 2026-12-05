@@ -1,0 +1,42 @@
+# dependencies
+node_modules/
+
+# build
+dist/
+dist-ssr/
+*.local
+
+# env & secrets
+.env
+.env.*
+!.env.example
+
+# logs
+logs/
+*.log
+npm-debug.log*
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# pocketbase (local data & binary — keep pb_migrations if you version them)
+pb_data/
+pocketbase
+pocketbase.exe
+*.db
+*.db-shm
+*.db-wal
+
+# misc
+.cache/
+coverage/
+*.tsbuildinfo
+
+# данные локального сервера (заявки и фото)
+data/
+.vercel/
