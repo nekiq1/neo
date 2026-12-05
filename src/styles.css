@@ -872,45 +872,34 @@ html{touch-action:pan-y pinch-zoom}
 @media(max-width:700px){.net{display:none}.hero{padding-top:36px}}
 @media(min-width:1200px){.hero .net{position:absolute!important;right:max(24px,calc((100% - 1180px)/2));top:110px;width:430px;max-width:none;margin:0}}
 
-/* ===== iPhone status bar (time / signal / wifi / battery) ===== */
-.sb{
-  position:absolute;z-index:3;top:0;left:0;right:0;
-  height:5.8%;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 6.2% 0 7.2%;
-  color:#fff;
-  font:600 11px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;
-  letter-spacing:.01em;
-  pointer-events:none;
-  box-sizing:border-box;
+
+/* ===== iPhone status bar: native-style overlay ===== */
+.iph-scr{container-type:inline-size}
+.iph-status{
+  position:absolute;z-index:5;top:1.35%;left:7.5%;right:7.5%;
+  height:2.45%;display:flex;align-items:center;gap:3.2%;
+  color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,sans-serif;
+  font-size:clamp(5px,3.7cqw,9px);font-weight:650;line-height:1;
+  letter-spacing:-.025em;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.35)
 }
-.sb-time{font-size:clamp(9px,2.7cqw,12px);font-weight:600;min-width:2.4em}
-.sb-right{display:flex;align-items:center;gap:4px}
-.sb-signal,.sb-wifi{display:block;flex:none;opacity:.95}
-.sb-batt{
-  position:relative;display:flex;align-items:center;
-  width:22px;height:11px;
-  border:1.15px solid rgba(255,255,255,.92);
-  border-radius:3px;
-  padding:1.5px;
-  box-sizing:border-box;
+.iph-time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.iph-focus{width:9%;height:100%;max-width:14px;flex:none}
+.iph-status-spacer{flex:1;min-width:25%}
+.iph-signal{width:12%;height:100%;max-width:18px;flex:none}
+.iph-wifi{width:11%;height:100%;max-width:17px;flex:none}
+.iph-battery{
+  width:14%;max-width:22px;height:62%;min-width:15px;flex:none;
+  border:1.25px solid currentColor;border-radius:3px;position:relative;
+  display:flex;align-items:center;justify-content:center;padding-right:1px;
+  font-size:.78em;font-weight:700;letter-spacing:-.06em
 }
-.sb-batt-level{
-  display:block;height:100%;width:78%;
-  background:#fff;border-radius:1.2px;
+.iph-battery::after{
+  content:"";position:absolute;right:-3px;top:28%;width:2px;height:42%;
+  border-radius:0 2px 2px 0;background:currentColor
 }
-.sb-batt-cap{
-  position:absolute;right:-2.8px;top:50%;
-  width:1.6px;height:4.2px;
-  background:rgba(255,255,255,.92);
-  border-radius:0 1px 1px 0;
-  transform:translateY(-50%);
+.iph-battery i{
+  position:absolute;inset:1px auto 1px 1px;width:54%;
+  border-radius:1px;background:currentColor;opacity:.95
 }
-/* На маленьких мокапах чуть компактнее */
-.iph:not(.big) .sb{height:5.4%;padding:0 5.8% 0 6.5%}
-.iph:not(.big) .sb-time{font-size:clamp(8px,2.4cqw,10px)}
-.iph:not(.big) .sb-batt{width:18px;height:9px}
-.iph:not(.big) .sb-signal{width:14px;height:9px}
-.iph:not(.big) .sb-wifi{width:13px;height:9px}
-/* Zoom modal — крупнее */
-.phone-zoom .sb,.phone-zoom-alone .sb{height:5.6%}
+.iph-battery span{position:relative;z-index:1;color:#111}
+.iph-scr .isl{z-index:6}

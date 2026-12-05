@@ -20,27 +20,26 @@ function Iphone({ src, alt, big }: { src: string; alt: string; big?: boolean }) 
       <i className="b1" /><i className="b2" /><i className="b3" /><i className="b4" />
       <div className="iph-scr">
         <img src={src} alt={alt} width={540} height={1170} loading="lazy" decoding="async" />
-        {/* Реалистичный статус-бар iPhone (время / сигнал / Wi‑Fi / батарея) */}
-        <div className="sb" aria-hidden="true">
-          <span className="sb-time">9:41</span>
-          <span className="sb-right">
-            <svg className="sb-signal" viewBox="0 0 18 12" width="17" height="11" fill="currentColor">
-              <rect x="0" y="8" width="3" height="4" rx="0.6"/>
-              <rect x="4.5" y="5.5" width="3" height="6.5" rx="0.6"/>
-              <rect x="9" y="3" width="3" height="9" rx="0.6"/>
-              <rect x="13.5" y="0" width="3" height="12" rx="0.6"/>
-            </svg>
-            <svg className="sb-wifi" viewBox="0 0 16 12" width="15" height="11" fill="currentColor">
-              <path d="M8 9.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zm0-3.3c1.7 0 3.2.7 4.3 1.8l-1.3 1.3A4.2 4.2 0 0 0 8 8.1c-1.1 0-2.1.4-2.9 1.2L3.8 8C4.9 7 6.4 6.3 8 6.3zm0-3.3c2.7 0 5.1 1.1 6.9 2.9L13.6 7A7.4 7.4 0 0 0 8 4.7c-2.1 0-4 .8-5.5 2.2L1.2 5.6C3 3.9 5.4 2.9 8 2.9z"/>
-            </svg>
-            <span className="sb-batt">
-              <span className="sb-batt-level"/>
-              <span className="sb-batt-cap"/>
-            </span>
-          </span>
+        <div className="iph-status" aria-label="Строка состояния iPhone">
+          <span className="iph-time">00:56</span>
+          <svg className="iph-focus" viewBox="0 0 24 18" aria-hidden="true">
+            <path d="M2 7.5h20v8H2zM4 4h6v3.5H4zM14 4h6v3.5h-6z" fill="currentColor"/>
+            <path d="M5 10.5h3m8 0h3" stroke="#111" strokeWidth="1.2" strokeLinecap="round"/>
+          </svg>
+          <span className="iph-status-spacer" />
+          <svg className="iph-signal" viewBox="0 0 25 18" aria-hidden="true">
+            <rect x="1" y="11" width="4" height="6" rx="1.2" fill="currentColor"/>
+            <rect x="7" y="8" width="4" height="9" rx="1.2" fill="currentColor"/>
+            <rect x="13" y="4" width="4" height="13" rx="1.2" fill="currentColor"/>
+            <rect x="19" y="1" width="4" height="16" rx="1.2" fill="currentColor"/>
+          </svg>
+          <svg className="iph-wifi" viewBox="0 0 22 18" aria-hidden="true">
+            <path d="M1.5 5.5a14.5 14.5 0 0 1 19 0M4.8 9a9.5 9.5 0 0 1 12.4 0M8.2 12.5a4.4 4.4 0 0 1 5.6 0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
+            <circle cx="11" cy="16" r="1.5" fill="currentColor"/>
+          </svg>
+          <span className="iph-battery"><span>54</span><i /></span>
         </div>
-        <span className="isl" />
-        <span className="hi" />
+        <span className="isl" /><span className="hi" />
       </div>
     </div>
   );
