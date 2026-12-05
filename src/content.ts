@@ -2,7 +2,6 @@ export const nav = [
   ["services", "Услуги"],
   ["projects", "Проекты"],
   ["approach", "Подход"],
-  ["turnkey", "Под ключ"],
   ["process", "Процесс"],
   ["pricing", "Стоимость"],
   ["faq", "FAQ"],

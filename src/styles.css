@@ -820,3 +820,97 @@ h2 em{font-style:normal;color:var(--accent)}
 .prof{order:5;display:grid;place-items:center;width:44px;height:44px;min-width:44px;border-radius:50%;color:var(--fg);background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.2);transition:transform .25s,border-color .25s,color .25s;margin-left:10px}
 .prof:hover,.prof:focus-visible{transform:translateY(-2px);color:var(--accent);border-color:var(--accent)}
 @media(max-width:860px){.prof{order:0;margin-left:auto;margin-right:8px}.burger{margin-left:0}}
+
+/* ---------- v17: чистка, iPhone, прокрутка ---------- */
+/* без бокового «дрожания» в Safari */
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
+html{touch-action:pan-y pinch-zoom}
+#main{overflow-x:clip}
+.hero{min-height:0;padding-top:48px}
+
+/* карточки работ */
+.work{will-change:auto;transform-style:flat}
+.mac{width:86%}.mac-scr{aspect-ratio:2/1}
+.cs-slide .mac,.cs-slide .iph{animation:none}
+.cs-slide.phone .iph{height:90%;width:auto}
+.zoom-trigger{touch-action:manipulation}
+.cs-track{touch-action:pan-x pan-y}
+.views{display:flex;gap:6px;padding:10px 14px 0}
+.views button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:44px;padding:0 8px;border-radius:99px;border:1px solid var(--line);background:none;font-size:.86rem;font-weight:600;color:var(--mut);transition:background .2s,color .2s}
+.views button[aria-pressed="true"]{background:color-mix(in srgb,var(--tint) 24%,transparent);border-color:color-mix(in srgb,var(--tint) 60%,var(--line));color:var(--fg)}
+.work-act{flex-wrap:wrap}.work-act .btn{flex:1 1 140px}.work-act .site-link{flex-basis:100%}
+.modal .views{padding:0 0 12px}
+
+/* прокрутка: только transform и opacity */
+.rv{opacity:0;translate:0 26px;transition:opacity .6s ease var(--d),translate .7s cubic-bezier(.2,.75,.25,1) var(--d)}
+.rv.on{opacity:1;translate:none}
+.off,.off *,.off *::before,.off *::after{animation-play-state:paused!important}
+.bar{position:fixed;z-index:60;left:0;top:0;width:100%;height:2px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+@supports (animation-timeline:view()){
+ .bar{animation:barfill linear both;animation-timeline:scroll()}
+ .sec h2{animation:headin linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+ .work .cs-track{animation:lift linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+}
+@keyframes barfill{to{transform:scaleX(1)}}
+@keyframes headin{from{opacity:.15;translate:0 18px}}
+@keyframes lift{from{scale:.92;opacity:.5}}
+
+/* телефон: без размытия — это главный расход видеочипа */
+@media(hover:none),(max-width:860px){
+ *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .glass,.plan,.dock{background:var(--solid)}
+ .hdr .wrap.row{background:#1b1f1d!important}
+ .hdr nav{background:#0c110e!important}
+ .modal::backdrop{background:rgba(2,6,10,.82)}
+ .day-grid u,.day-h.ping i,.vs-mid span,.mv-dev i,.pv *,.jl.flow,.flow::before,.journey-line::after{animation:none!important}
+ .pv *{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;translate:none}.bar{display:none}}
+.pipe,.pipe>*{min-width:0}.pipe{grid-template-columns:minmax(0,1fr)}.term p{overflow-wrap:anywhere}
+@media(max-width:520px){.views{padding-inline:10px}.views .ic{display:none}.views button{font-size:.84rem}}
+.hdr{top:0!important}
+@media(max-width:700px){.net{display:none}.hero{padding-top:36px}}
+@media(min-width:1200px){.hero .net{position:absolute!important;right:max(24px,calc((100% - 1180px)/2));top:110px;width:430px;max-width:none;margin:0}}
+
+/* ===== iPhone status bar (time / signal / wifi / battery) ===== */
+.sb{
+  position:absolute;z-index:3;top:0;left:0;right:0;
+  height:5.8%;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 6.2% 0 7.2%;
+  color:#fff;
+  font:600 11px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;
+  letter-spacing:.01em;
+  pointer-events:none;
+  box-sizing:border-box;
+}
+.sb-time{font-size:clamp(9px,2.7cqw,12px);font-weight:600;min-width:2.4em}
+.sb-right{display:flex;align-items:center;gap:4px}
+.sb-signal,.sb-wifi{display:block;flex:none;opacity:.95}
+.sb-batt{
+  position:relative;display:flex;align-items:center;
+  width:22px;height:11px;
+  border:1.15px solid rgba(255,255,255,.92);
+  border-radius:3px;
+  padding:1.5px;
+  box-sizing:border-box;
+}
+.sb-batt-level{
+  display:block;height:100%;width:78%;
+  background:#fff;border-radius:1.2px;
+}
+.sb-batt-cap{
+  position:absolute;right:-2.8px;top:50%;
+  width:1.6px;height:4.2px;
+  background:rgba(255,255,255,.92);
+  border-radius:0 1px 1px 0;
+  transform:translateY(-50%);
+}
+/* На маленьких мокапах чуть компактнее */
+.iph:not(.big) .sb{height:5.4%;padding:0 5.8% 0 6.5%}
+.iph:not(.big) .sb-time{font-size:clamp(8px,2.4cqw,10px)}
+.iph:not(.big) .sb-batt{width:18px;height:9px}
+.iph:not(.big) .sb-signal{width:14px;height:9px}
+.iph:not(.big) .sb-wifi{width:13px;height:9px}
+/* Zoom modal — крупнее */
+.phone-zoom .sb,.phone-zoom-alone .sb{height:5.6%}
